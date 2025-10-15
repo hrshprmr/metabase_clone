@@ -1,0 +1,41 @@
+<h1>Data in Table: <%= params[:table_name] %></h1>
+<table border="1">
+  <thead>
+    <tr>
+      <% if @table_data.present? %>
+        <% @table_data.columns.each do |column| %>
+          <th><%= column %></th>
+        <% end %>
+        <th>Actions</th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% if @table_data.present? %>
+      <% @table_data.rows.each do |row| %>
+        <tr>
+          <% row.each do |cell| %>
+            <td><%= cell %></td>
+          <% end %>
+          <td>
+            <%= link_to 'Edit',
+              edit_table_row_database_connection_path(@database_connection, table_name: params[:table_name], row_id: row[0]) %> |
+              
+            <%= link_to 'Delete',
+              delete_table_row_database_connection_path(@database_connection, table_name: params[:table_name], row_id: row[0]),
+              data: {
+                turbo_method: :delete,
+                turbo_confirm: 'Are you sure?'
+              } %>
+          </td>
+
+        </tr>
+      <% end %>
+    <% else %>
+      <tr>
+        <td colspan="100%">No data found or unable to fetch table data.</td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<%= link_to 'Back', database_connection_path(@database_connection) %>

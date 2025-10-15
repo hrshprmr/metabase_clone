@@ -1,0 +1,11 @@
+<h1>Edit Row in Table: <%= params[:table_name] %></h1>
+<%= form_with url: update_table_row_database_connection_path(@database_connection, table_name: params[:table_name], row_id: params[:row_id]), method: :patch, local: true do |form| %>
+  <% @columns.each do |column| %>
+    <div>
+      <%= form.label column %>
+      <%= form.text_field "row_data[#{column}]", value: @row_data[column] %>
+    </div>
+  <% end %>
+  <%= form.submit "Update Row" %>
+<% end %>
+<%= link_to 'Back', table_data_database_connection_path(@database_connection, table_name: params[:table_name]) %>

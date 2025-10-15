@@ -1,0 +1,22 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: <%= ENV.fetch("PG_USER") { "postgres" } %>
+  password: <%= ENV.fetch("PG_PASSWORD") { "postgres" } %>
+  host: <%= ENV.fetch("PG_HOST") { "localhost" } %>
+  port: <%= ENV.fetch("PG_PORT") { 5432 } %>
+
+development:
+  <<: *default
+  database: <%= ENV.fetch("PG_DATABASE_DEV") { "metabase_dev" } %>
+
+test:
+  <<: *default
+  database: <%= ENV.fetch("PG_DATABASE_TEST") { "metabase_dev1" } %>
+
+production:
+  <<: *default
+  database: <%= ENV.fetch("PG_DATABASE_PROD") { "metabase_dev2" } %>
+  username: <%= ENV.fetch("PG_USER_PROD") { "myapp_user" } %>
+  password: <%= ENV.fetch("PG_PASSWORD_PROD") { "securepassword" } %>

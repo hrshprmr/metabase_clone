@@ -1,0 +1,35 @@
+<h1>New Database Connection</h1>
+<%= form_with model: @database_connection, local: true do |form| %>
+  <div>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+  <div>
+    <%= form.label :adapter %>
+    <%= form.text_field :adapter %>
+  </div>
+  <div>
+    <%= form.label :host %>
+    <%= form.text_field :host %>
+  </div>
+  <div>
+    <%= form.label :port %>
+    <%= form.number_field :port %>
+  </div>
+  <div>
+    <%= form.label :database %>
+    <%= form.text_field :database %>
+  </div>
+  <div>
+    <%= form.label :username %>
+    <%= form.text_field :username %>
+  </div>
+  <div>
+    <%= form.label :password %>
+    <%= form.password_field :password %>
+  </div>
+  <div>
+    <%= form.submit 'Create Database Connection' %>
+  </div>
+<% end %>
+<%= link_to 'Back', database_connections_path %>

@@ -1,0 +1,13 @@
+<h1>Tables in <%= @database_connection.name %></h1>
+<ul>
+  <% if @tables.present? %>
+    <% @tables.each do |table| %>
+      <li>
+        <%= link_to table, table_data_database_connection_path(@database_connection, table_name: table) %>
+      </li>
+    <% end %>
+  <% else %>
+    <li>No tables found or unable to connect to the database.</li>
+  <% end %>
+</ul>
+<%= link_to 'Back', database_connections_path %>

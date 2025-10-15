@@ -1,0 +1,10 @@
+<!-- filepath: app/views/database_connections/index.html.erb -->
+<h1>Database Connections</h1>
+<%= link_to 'New Database Connection', new_database_connection_path %>
+<ul>
+  <% @database_connections.each do |db| %>
+    <li>
+      <%= link_to db.name, database_connection_path(db) %>
+    </li>
+  <% end %>
+</ul>
