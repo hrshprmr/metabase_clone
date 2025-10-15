@@ -1,4 +1,9 @@
 class DatabaseConnectionsController < ApplicationController
+
+  before_action :set_database_connection,  only: [:show, :table_data, :edit_row, :update_row, :delete_row]
+  before_action :validate_table_param,     only: [:table_data, :edit_row, :update_row, :delete_row]
+  before_action :validate_row_id_param,    only: [:edit_row, :update_row, :delete_row]
+  before_action :normalize_pagination,     only: [:table_data]
   def index
     @database_connections = DatabaseConnection.all
   end
@@ -16,7 +21,6 @@ class DatabaseConnectionsController < ApplicationController
     end
   end
   
-
   def new
     @database_connection = DatabaseConnection.new
   end
@@ -26,7 +30,7 @@ class DatabaseConnectionsController < ApplicationController
     if @database_connection.save
       redirect_to database_connections_path, notice: 'Database connection was successfully created.'
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -145,6 +149,40 @@ class DatabaseConnectionsController < ApplicationController
   end
 
   private
+
+  def set_database_connection
+    @database_connection = DatabaseConnection.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to database_connections_path, alert: "Connection not found." and return
+  end
+  
+  def validate_table_param
+    table = params[:table_name].to_s
+    if table.blank?
+      redirect_back fallback_location: database_connections_path, alert: "Table name is required." and return
+    end
+  
+    result = @database_connection.fetch_tables
+    unless result[:success]
+      redirect_to database_connections_path, alert: result[:error] and return
+    end
+  
+    unless result[:tables].include?(table)
+      redirect_to database_connection_path(@database_connection), alert: "Unknown table: #{table}." and return
+    end
+  end
+  
+  def validate_row_id_param
+    rid = params[:row_id].to_s
+    unless rid.present? && rid.match?(/\A\d+\z/)
+      redirect_back fallback_location: database_connection_path(@database_connection), alert: "Invalid row id." and return
+    end
+  end
+  
+  def normalize_pagination
+    params[:page] = params[:page].to_i
+    params[:page] = 1 if params[:page] < 1
+  end
 
   def database_connection_params
     params.require(:database_connection).permit(:name, :adapter, :host, :port, :database, :username, :password)

@@ -22,7 +22,28 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body class="min-h-screen bg-gray-50 text-gray-900">
+  <header class="bg-white border-b">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <%= link_to "Metabase Clone", root_path, class: "text-lg font-semibold text-indigo-600 hover:text-indigo-700" rescue content_tag(:span, "Metabase Clone", class: "text-lg font-semibold text-indigo-600") %>
+      </div>
+      <div class="flex items-center gap-4">
+        <%= link_to "Connections", database_connections_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
+        <%= link_to "New", new_database_connection_path, class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white shadow hover:bg-indigo-700" %>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+    <% if notice.present? %>
+      <div class="mb-4 rounded-md bg-green-50 border border-green-200 text-green-800 px-4 py-3"><%= notice %></div>
+    <% end %>
+    <% if alert.present? %>
+      <div class="mb-4 rounded-md bg-red-50 border border-red-200 text-red-800 px-4 py-3"><%= alert %></div>
+    <% end %>
+
     <%= yield %>
-  </body>
+  </main>
+</body>
 </html>

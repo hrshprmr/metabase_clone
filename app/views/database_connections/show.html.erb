@@ -1,13 +1,23 @@
-<h1>Tables in <%= @database_connection.name %></h1>
-<ul>
-  <% if @tables.present? %>
-    <% @tables.each do |table| %>
-      <li>
-        <%= link_to table, table_data_database_connection_path(@database_connection, table_name: table) %>
-      </li>
-    <% end %>
-  <% else %>
-    <li>No tables found or unable to connect to the database.</li>
-  <% end %>
-</ul>
-<%= link_to 'Back', database_connections_path %>
+<h1 class="text-2xl font-semibold text-gray-900 mb-6">Tables in <%= @database_connection.name %></h1>
+
+<% if @tables.present? %>
+  <div class="rounded-lg border overflow-hidden bg-white">
+    <ul class="divide-y">
+      <% @tables.each do |table| %>
+        <li class="p-4 flex items-center justify-between hover:bg-gray-50">
+          <div class="font-medium text-gray-800"><%= table %></div>
+          <%= link_to 'View', table_data_database_connection_path(@database_connection, table_name: table),
+                class: "inline-flex items-center rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700" %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% else %>
+  <div class="rounded-md border border-yellow-200 bg-yellow-50 text-yellow-900 px-4 py-3">
+    No tables found or unable to connect to the database.
+  </div>
+<% end %>
+
+<div class="mt-6">
+  <%= link_to 'Back', database_connections_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
+</div>

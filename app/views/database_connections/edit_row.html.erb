@@ -1,11 +1,20 @@
-<h1>Edit Row in Table: <%= params[:table_name] %></h1>
-<%= form_with url: update_table_row_database_connection_path(@database_connection, table_name: params[:table_name], row_id: params[:row_id]), method: :patch, local: true do |form| %>
-  <% @columns.each do |column| %>
-    <div>
-      <%= form.label column %>
-      <%= form.text_field "row_data[#{column}]", value: @row_data[column] %>
+<h1 class="text-2xl font-semibold text-gray-900 mb-6">
+  Edit Row in <span class="text-indigo-600"><%= params[:table_name] %></span>
+</h1>
+
+<div class="rounded-lg border bg-white p-6">
+  <%= form_with url: update_table_row_database_connection_path(@database_connection, table_name: params[:table_name], row_id: params[:row_id]), method: :patch, local: true, class: "space-y-5" do |form| %>
+    <% @columns.each do |column| %>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"><%= column %></label>
+        <%= form.text_field "row_data[#{column}]", value: @row_data[column],
+              class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm px-3 py-2" %>
+      </div>
+    <% end %>
+    <div class="flex items-center gap-3">
+      <%= form.submit "Update Row", class: "inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700" %>
+      <%= link_to 'Cancel', table_data_database_connection_path(@database_connection, table_name: params[:table_name]),
+            class: "inline-flex items-center rounded-md border bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-50" %>
     </div>
   <% end %>
-  <%= form.submit "Update Row" %>
-<% end %>
-<%= link_to 'Back', table_data_database_connection_path(@database_connection, table_name: params[:table_name]) %>
+</div>

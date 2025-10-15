@@ -1,41 +1,68 @@
-<h1>Data in Table: <%= params[:table_name] %></h1>
-<table border="1">
-  <thead>
-    <tr>
-      <% if @table_data.present? %>
-        <% @table_data.columns.each do |column| %>
-          <th><%= column %></th>
-        <% end %>
-        <th>Actions</th>
-      <% end %>
-    </tr>
-  </thead>
-  <tbody>
-    <% if @table_data.present? %>
-      <% @table_data.rows.each do |row| %>
-        <tr>
-          <% row.each do |cell| %>
-            <td><%= cell %></td>
-          <% end %>
-          <td>
-            <%= link_to 'Edit',
-              edit_table_row_database_connection_path(@database_connection, table_name: params[:table_name], row_id: row[0]) %> |
-              
-            <%= link_to 'Delete',
-              delete_table_row_database_connection_path(@database_connection, table_name: params[:table_name], row_id: row[0]),
-              data: {
-                turbo_method: :delete,
-                turbo_confirm: 'Are you sure?'
-              } %>
-          </td>
+<h1 class="text-2xl font-semibold text-gray-900 mb-6">
+  Data in Table: <span class="text-indigo-600"><%= params[:table_name] %></span>
+</h1>
 
+<div class="rounded-lg border bg-white overflow-x-auto">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+      <tr>
+        <% if @table_data.present? %>
+          <% @table_data.columns.each do |column| %>
+            <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600"><%= column %></th>
+          <% end %>
+          <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">Actions</th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      <% if @table_data.present? %>
+        <% pk_index = defined?(@primary_key) ? @table_data.columns.index(@primary_key) : 0 %>
+        <% @table_data.rows.each do |row| %>
+          <tr class="hover:bg-gray-50">
+            <% row.each do |cell| %>
+              <td class="px-4 py-3 text-sm text-gray-800 whitespace-nowrap"><%= cell %></td>
+            <% end %>
+            <td class="px-4 py-3 text-sm text-gray-800 whitespace-nowrap">
+              <% row_pk = pk_index ? row[pk_index] : row[0] %>
+              <div class="flex items-center gap-3">
+                <%= link_to 'Edit',
+                  edit_table_row_database_connection_path(@database_connection, table_name: params[:table_name], row_id: row_pk),
+                  class: "text-indigo-600 hover:text-indigo-800" %>
+                <%= link_to 'Delete',
+                  delete_table_row_database_connection_path(@database_connection, table_name: params[:table_name], row_id: row_pk),
+                  data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' },
+                  class: "text-red-600 hover:text-red-800" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td class="px-4 py-6 text-sm text-gray-700" colspan="100%">No data found or unable to fetch table data.</td>
         </tr>
       <% end %>
-    <% else %>
-      <tr>
-        <td colspan="100%">No data found or unable to fetch table data.</td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
-<%= link_to 'Back', database_connection_path(@database_connection) %>
+    </tbody>
+  </table>
+</div>
+
+<% if defined?(@total_count) && @total_count.present? %>
+  <div class="mt-4 flex items-center justify-between">
+    <div class="text-sm text-gray-600">
+      Page <%= @page %> of <%= (@total_count.to_f / @per_page).ceil %>
+    </div>
+    <div class="flex gap-2">
+      <% if @page.to_i > 1 %>
+        <%= link_to 'Prev', table_data_database_connection_path(@database_connection, table_name: params[:table_name], page: @page - 1),
+              class: "inline-flex items-center rounded-md border bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50" %>
+      <% end %>
+      <% if (@page * @per_page) < @total_count %>
+        <%= link_to 'Next', table_data_database_connection_path(@database_connection, table_name: params[:table_name], page: @page + 1),
+              class: "inline-flex items-center rounded-md border bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50" %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<div class="mt-6">
+  <%= link_to 'Back', database_connection_path(@database_connection), class: "text-sm text-gray-600 hover:text-gray-900" %>
+</div>

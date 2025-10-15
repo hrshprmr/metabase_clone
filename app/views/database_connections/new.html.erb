@@ -1,35 +1,58 @@
-<h1>New Database Connection</h1>
-<%= form_with model: @database_connection, local: true do |form| %>
-  <div>
-    <%= form.label :name %>
-    <%= form.text_field :name %>
-  </div>
-  <div>
-    <%= form.label :adapter %>
-    <%= form.text_field :adapter %>
-  </div>
-  <div>
-    <%= form.label :host %>
-    <%= form.text_field :host %>
-  </div>
-  <div>
-    <%= form.label :port %>
-    <%= form.number_field :port %>
-  </div>
-  <div>
-    <%= form.label :database %>
-    <%= form.text_field :database %>
-  </div>
-  <div>
-    <%= form.label :username %>
-    <%= form.text_field :username %>
-  </div>
-  <div>
-    <%= form.label :password %>
-    <%= form.password_field :password %>
-  </div>
-  <div>
-    <%= form.submit 'Create Database Connection' %>
-  </div>
-<% end %>
-<%= link_to 'Back', database_connections_path %>
+<h1 class="text-2xl font-semibold text-gray-900 mb-6">New Database Connection</h1>
+
+<div class="rounded-lg border bg-white p-6 shadow-sm">
+  <%= form_with model: @database_connection, local: true, class: "space-y-5" do |form| %>
+    <% if @database_connection.errors.any? %>
+      <div class="rounded-md border border-red-200 bg-red-50 text-red-800 px-4 py-3">
+        <div class="font-medium mb-1"><%= pluralize(@database_connection.errors.count, "error") %> prevented saving:</div>
+        <ul class="list-disc ml-5 text-sm">
+          <% @database_connection.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1"><%= form.label :name %></label>
+      <%= form.text_field :name, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm px-3 py-2" %>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1"><%= form.label :adapter %></label>
+      <%= form.text_field :adapter, placeholder: "postgresql / mysql2", class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm px-3 py-2" %>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"><%= form.label :host %></label>
+        <%= form.text_field :host, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm px-3 py-2" %>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"><%= form.label :port %></label>
+        <%= form.number_field :port, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm px-3 py-2" %>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1"><%= form.label :database %></label>
+      <%= form.text_field :database, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm px-3 py-2" %>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"><%= form.label :username %></label>
+        <%= form.text_field :username, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm px-3 py-2" %>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1"><%= form.label :password %></label>
+        <%= form.password_field :password, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm px-3 py-2" %>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <%= form.submit 'Create Database Connection', class: "inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700" %>
+      <%= link_to 'Back', database_connections_path, class: "inline-flex items-center rounded-md border bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-50" %>
+    </div>
+  <% end %>
+</div>
